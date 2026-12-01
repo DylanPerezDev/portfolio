@@ -1,0 +1,130 @@
+/*
+  VOICE   Directo y técnico, como la documentación de una buena API.
+  IDEA    El sitio se comporta como la referencia de una API: la portada es una consola que responde.
+  PICTURE Consola con endpoints (GET /perfil, /proyectos, /stack, /contacto) y su respuesta JSON.
+  COLOUR  Papel blanco, tinta azul noche, campos planos en azul de marca (#1a5fd6) y consola azul marino.
+  TYPE    Space Grotesk para todo el texto; JetBrains Mono solo dentro de la consola y en el código.
+  LAYOUT  Banda azul con nombre grande y la consola montada sobre el borde; secciones en una columna de 1180px.
+*/
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-navy: var(--navy);
+}
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --ink: #0b1526;
+  --muted: #4b5a70;
+  --line: #dde4ee;
+  --brand: #1a5fd6;
+  --brand-ink: #ffffff;
+  --navy: #091a36;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: #0b1526;
+    --ink: #e9eef7;
+    --muted: #a3b2c7;
+    --line: #22324d;
+    --navy: #06112a;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0b1526;
+  --ink: #e9eef7;
+  --muted: #a3b2c7;
+  --line: #22324d;
+  --navy: #06112a;
+}
+
+@layer base {
+  * { min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid #7fb0ff; outline-offset: 3px; border-radius: 6px; }
+}
+
+/* Consola */
+.json-line { white-space: pre; }
+@media (max-width: 640px) {
+  .json-line { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 2ch; text-indent: -2ch; }
+}
+.json-key { color: #8cc8ff; }
+.json-str { color: #b8f0c6; }
+.json-lit { color: #ffb3d1; }
+.json-punct { color: #7f95b8; }
+
+@keyframes line-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+.reveal { animation: line-in 180ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { animation: none; }
+}
+
+/* Nombre: entra letra por letra al cargar */
+.letter { display: inline-block; animation: rise 760ms cubic-bezier(0.2, 0.75, 0.2, 1) both; animation-delay: calc(var(--i) * 45ms + 80ms); }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.45em) rotate(4deg); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Barra de progreso de la demo automática de la consola */
+.tab-progress {
+  position: absolute; left: 10px; right: 10px; bottom: 4px; height: 2px; border-radius: 2px;
+  background: #8cc8ff; transform-origin: left; animation: progress 5200ms linear both;
+}
+.tab-progress.is-paused { animation-play-state: paused; }
+@keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Cursor propio (solo con mouse) */
+.has-cursor, .has-cursor * { cursor: none !important; }
+.cursor-dot, .cursor-pill { position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none; opacity: 0; }
+.cursor-dot {
+  width: 10px; height: 10px; border-radius: 3px; background: var(--brand);
+  transition: opacity 150ms, background-color 150ms, scale 160ms;
+}
+.cursor-pill {
+  padding: 4px 9px; border-radius: 7px; white-space: nowrap;
+  font: 500 12.5px/1.3 var(--font-mono); letter-spacing: 0.01em;
+  background: var(--ink); color: var(--paper);
+  scale: 0.85; transform-origin: top left;
+  transition: opacity 140ms, scale 160ms, background-color 150ms, color 150ms;
+  box-shadow: 0 6px 18px -8px rgba(6, 17, 42, 0.5);
+}
+.cursor-on .cursor-dot { opacity: 1; }
+.cursor-on.cursor-hover .cursor-pill { opacity: 1; scale: 1; }
+.cursor-hover .cursor-dot { scale: 0.7; }
+.cursor-press .cursor-dot { scale: 1.7; }
+.cursor-dark .cursor-dot { background: #ffffff; }
+.cursor-dark .cursor-pill { background: #ffffff; color: #091a36; }
+
+@media (prefers-reduced-motion: reduce) {
+  .letter { animation: none; }
+  .cursor-dot, .cursor-pill { transition: opacity 150ms; }
+}
