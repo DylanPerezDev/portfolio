@@ -7,8 +7,8 @@ export const links = {
   email: 'ingdylanperez@gmail.com',
   linkedin: 'https://www.linkedin.com/in/dylanperezdev',
   github: 'https://github.com/DylanPerezDev',
-  // PENDIENTE: cuando tengas tu CV en PDF, ponlo en la carpeta public/ y escribe aquí su ruta, por ejemplo '/cv-dylan-perez.pdf'.
-  cv: null as string | null,
+  // Los CV están en public/. Para cambiarlos, sube un PDF nuevo con el mismo nombre.
+  cv: { es: '/Dylan-Perez-CV-Backend.pdf', en: '/Dylan-Perez-Resume-Backend.pdf' } as Record<Lang, string> | null,
 }
 
 export type Project = {
@@ -118,21 +118,20 @@ export const projects: Project[] = [
 ]
 
 export const stack: { id: string; label: Record<Lang, string>; items: string[] }[] = [
-  { id: 'trabajo', label: { es: 'En el trabajo', en: 'At work' }, items: ['PHP', 'Symfony', 'WordPress', 'Git'] },
+  { id: 'trabajo', label: { es: 'En el trabajo', en: 'At work' }, items: ['PHP 8', 'Symfony', 'Doctrine', 'MySQL', 'Docker', 'WordPress', 'Git'] },
   { id: 'proyectos', label: { es: 'En mis proyectos', en: 'In my projects' }, items: ['TypeScript', 'React', 'Supabase', 'Python', 'JavaScript'] },
   { id: 'universidad', label: { es: 'En la universidad', en: 'At university' }, items: ['C++', 'Java', 'Prolog'] },
   { id: 'aprendiendo', label: { es: 'Aprendiendo', en: 'Learning' }, items: ['Azure'] },
 ]
 
-// PENDIENTE: si quieres mostrar años exactos, cámbialos en "when".
 export const timeline: { when: Record<Lang, string>; title: Record<Lang, string>; place: Record<Lang, string>; detail: Record<Lang, string> }[] = [
   {
-    when: { es: 'Hoy', en: 'Now' },
+    when: { es: '2024 – hoy', en: '2024 – now' },
     title: { es: 'Practicante de desarrollo de software', en: 'Software development intern' },
     place: { es: 'Empresa colombiana de software médico · Remoto', en: 'Colombian healthcare software company · Remote' },
     detail: {
-      es: 'Casi dos años manteniendo la plataforma, construyendo módulos nuevos e integrando servicios externos.',
-      en: 'Almost two years maintaining the platform, building new modules and integrating external services.',
+      es: 'Mantengo la plataforma en producción, construyo módulos nuevos, integro servicios externos y participo en la migración de un sistema legado (Symfony 1.4) a PHP 8.',
+      en: 'I maintain the production platform, build new modules, integrate external services and take part in migrating a legacy system (Symfony 1.4) to PHP 8.',
     },
   },
   {
@@ -173,7 +172,7 @@ export const t = {
     about: {
       title: 'Sobre mí',
       body: [
-        'Llevo casi dos años trabajando en una empresa colombiana de software médico. Mantengo la plataforma, construyo módulos nuevos y conecto servicios externos, como la API de WhatsApp Business.',
+        'Llevo dos años trabajando en una empresa colombiana de software médico. Mantengo la plataforma, construyo módulos nuevos, conecto servicios externos como la API de WhatsApp Business y participo en la migración de un sistema legado a PHP 8.',
         'Estudio Ingeniería de Sistemas y Computación en la Universidad Tecnológica de Pereira. Antes me formé como técnico en sistemas en el SENA.',
         'Trabajo en remoto y organizo mi tiempo entre la empresa y la universidad. Me interesan los roles de backend, integraciones y APIs.',
       ],
@@ -221,7 +220,7 @@ export const t = {
     about: {
       title: 'About me',
       body: [
-        'For almost two years I have worked at a Colombian healthcare software company. I maintain the platform, build new modules and connect external services such as the WhatsApp Business API.',
+        'For two years I have worked at a Colombian healthcare software company. I maintain the platform, build new modules, connect external services such as the WhatsApp Business API and help migrate a legacy system to PHP 8.',
         'I study Systems and Computer Engineering at Universidad Tecnológica de Pereira. Before that I trained as a systems technician at SENA.',
         'I work remotely and split my time between the company and university. I am looking for backend, integration and API roles.',
       ],
@@ -263,8 +262,8 @@ export const endpoints: Record<Lang, { method: 'GET'; path: string; body: unknow
       body: {
         nombre: 'Dylan Pérez',
         rol: 'Desarrollador backend',
-        enfoque: ['PHP', 'Symfony', 'APIs', 'integraciones'],
-        experiencia: 'casi 2 años en software médico',
+        enfoque: ['PHP', 'Symfony', 'MySQL', 'APIs', 'integraciones'],
+        experiencia: '2 años en software médico',
         estudios: 'Ing. de Sistemas y Computación, UTP',
         ubicacion: 'Pereira, Colombia',
         remoto: true,
@@ -294,8 +293,8 @@ export const endpoints: Record<Lang, { method: 'GET'; path: string; body: unknow
       body: {
         name: 'Dylan Pérez',
         role: 'Backend developer',
-        focus: ['PHP', 'Symfony', 'APIs', 'integrations'],
-        experience: 'almost 2 years in healthcare software',
+        focus: ['PHP', 'Symfony', 'MySQL', 'APIs', 'integrations'],
+        experience: '2 years in healthcare software',
         education: 'Systems & Computer Engineering, UTP',
         location: 'Pereira, Colombia',
         remote: true,

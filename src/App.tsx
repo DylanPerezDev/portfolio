@@ -253,7 +253,7 @@ export default function App() {
               GitHub
             </a>
             {links.cv && (
-              <a href={links.cv} {...ext} className="inline-flex min-h-12 items-center rounded-xl px-5 font-semibold no-underline ring-1 ring-white/50 hover:bg-white/10">
+              <a href={links.cv[lang]} download data-cursor={lang === 'es' ? 'GET /cv.pdf' : 'GET /resume.pdf'} className="inline-flex min-h-12 items-center rounded-xl px-5 font-semibold no-underline ring-1 ring-white/50 hover:bg-white/10">
                 {c.contact.cv}
               </a>
             )}
