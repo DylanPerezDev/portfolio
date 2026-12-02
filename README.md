@@ -16,7 +16,7 @@ Todo el texto está en **`src/content.ts`**, en español e inglés. No hace falt
 - Proyectos: arreglo `projects`. Para mostrar los botones "Ver código" o "Ver demo", agrega `repo` o `demo`.
 - Tecnologías: arreglo `stack`.
 - Experiencia y formación: arreglo `timeline`.
-- CV: pon el PDF en `public/` (por ejemplo `public/cv-dylan-perez.pdf`) y escribe `cv: '/cv-dylan-perez.pdf'` en `links`. El botón aparece solo.
+- CV: los PDF están en `public/` (`Dylan-Perez-CV-Backend.pdf` en español y `Dylan-Perez-Resume-Backend.pdf` en inglés). Para actualizarlos, sube uno nuevo con el mismo nombre. El botón descarga el del idioma activo.
 - La consola de la portada usa estos mismos datos.
 
 Busca `PENDIENTE` en `src/content.ts` para ver lo que falta completar.
